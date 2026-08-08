@@ -1,0 +1,267 @@
+:root {
+    --bg-color: #0b111e;
+    --envelope-color: #1a2639;
+    --envelope-inside: #25354e;
+    --gold-color: #dfb76c;
+    --letter-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.background-night {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #162235 0%, #070b14 100%);
+    z-index: -1;
+}
+
+/* Judul Luar */
+.outer-title {
+    color: var(--gold-color);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(223, 183, 108, 0.3);
+    transition: opacity 0.5s ease;
+}
+
+/* --- STRUKTUR AMPLOP ELEGAN --- */
+.envelope-wrapper {
+    position: relative;
+    cursor: pointer;
+    transform: scale(0.95);
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    background-color: var(--envelope-color);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    border: 1px solid rgba(223, 183, 108, 0.1);
+}
+
+.pocket {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 95px solid var(--envelope-inside);
+    top: 95px;
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+}
+
+.pocket::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid var(--envelope-color);
+    border-right: 150px solid transparent;
+    border-top: 95px solid transparent;
+    left: -150px;
+    top: -95px;
+}
+
+.pocket::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-right: 150px solid var(--envelope-color);
+    border-left: 150px solid transparent;
+    border-top: 95px solid transparent;
+    right: -150px;
+    top: -95px;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 95px solid var(--envelope-color);
+    top: 0;
+    transform-origin: top;
+    transition: transform 0.4s 0.4s ease, z-index 0.2s 0.4s;
+    z-index: 4;
+}
+
+/* --- KERTAS SURAT MEWAH --- */
+.letter {
+    position: absolute;
+    background-color: #111a28;
+    width: 270px;
+    height: 160px;
+    top: 15px;
+    left: 15px;
+    border-radius: 4px;
+    padding: 15px;
+    border: 2px solid var(--gold-color);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    transition: transform 0.6s ease, height 0.6s ease, z-index 0.2s;
+    z-index: 2;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* --- ADAPTASI TATA LETAK FOTO KUSTOM --- */
+.invitation-image-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.8s; /* Muncul halus setelah surat naik */
+}
+
+.open .invitation-image-box {
+    opacity: 1;
+}
+
+.invitation-img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%; /* Foto diubah menjadi bulat rapi */
+    border: 2px solid var(--gold-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.words {
+    font-size: 0.72rem;
+    color: #e0e6ed;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* --- TOMBOL RSVP --- */
+.rsvp-section {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.rsvp-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-yes {
+    background-color: var(--gold-color);
+    color: #111a28;
+}
+
+.btn-yes:active {
+    transform: scale(0.95);
+    background-color: #ffe89d;
+}
+
+.btn-no {
+    background-color: transparent;
+    color: #a0aab5;
+    border: 1px solid #4a5568;
+}
+
+.btn-no:active {
+    transform: scale(0.95);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- SEGEL LENCANA EMAS (ANGKA 2) --- */
+.badge-2 {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, #ffe89d, #b98b32);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 0 15px rgba(185, 139, 50, 0.6), inset 0 0 5px #ffffff;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    transition: transform 0.4s ease, opacity 0.3s;
+}
+
+/* --- EVENT TRIGGERS (OPENED) --- */
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(-160px);
+    height: 350px; /* Ruang diperluas agar foto, teks, dan tombol RSVP muat sempurna */
+    z-index: 4;
+    transition-delay: 0.6s;
+    box-shadow: 0 0 25px rgba(223, 183, 108, 0.2);
+}
+
+.open .badge-2 {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+
+/* --- EFEK SERPIHAN EMAS TERBANG --- */
+.celebration-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.gold-particle {
+    position: absolute;
+    background-color: var(--gold-color);
+    border-radius: 2px;
+    animation: floatParticle 5s linear forwards;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
